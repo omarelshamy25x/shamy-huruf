@@ -150,6 +150,16 @@ def test_the_key_rejects_a_non_string():
         search_key(42)
 
 
+@pytest.mark.parametrize("function", [fold, remove_diacritics, collapse_whitespace, search_key])
+@pytest.mark.parametrize("text", [None, 5, b"x"])
+def test_non_string_errors_name_the_public_function_and_received_type(function, text):
+    with pytest.raises(TypeError) as error:
+        function(text)
+    assert str(error.value) == "%s() expects a str, got %s" % (
+        function.__name__, type(text).__name__
+    )
+
+
 def test_collapse_whitespace_leaves_one_space():
     assert collapse_whitespace("  a   b \n c ") == "a b c"
 

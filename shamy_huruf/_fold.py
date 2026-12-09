@@ -65,6 +65,11 @@ _ARABIC_DIGITS = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"
 _PERSIAN_DIGITS = "\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9"
 
 
+def _require_str(text, name: str) -> None:
+    if not isinstance(text, str):
+        raise TypeError("%s() expects a str, got %s" % (name, type(text).__name__))
+
+
 def has_arabic(text: str) -> bool:
     """True when ``text`` contains at least one Arabic letter."""
     return bool(_ARABIC_LETTER_RE.search(text))
@@ -75,6 +80,7 @@ def remove_diacritics(text: str) -> str:
 
     A tatweel is a stretching character with no sound, so it goes with them. Letters are kept.
     """
+    _require_str(text, "remove_diacritics")
     return _DIACRITICS_RE.sub("", text)
 
 
@@ -92,6 +98,7 @@ def fold(
     ``ta_marbuta_to_ha=False`` to keep the ta marbuta distinct, which matters when the word is
     being read rather than searched, and ``hamza_to_alef=False`` to keep the hamza forms.
     """
+    _require_str(text, "fold")
     out = unicodedata.normalize("NFC", text)
     out = "".join(
         unicodedata.normalize("NFKC", char)
@@ -129,8 +136,7 @@ def search_key(text: str, keep_spaces: bool = True) -> str:
     stay apart; without it the key is one run of characters, which is what you want for
     comparing a single word.
     """
-    if not isinstance(text, str):
-        raise TypeError("search_key() expects a str, got %s" % type(text).__name__)
+    _require_str(text, "search_key")
     folded = fold(text).casefold()
     chars = [char if char.isalnum() else " " for char in folded]
     joined = "".join(chars)
@@ -146,6 +152,7 @@ def same(a: str, b: str) -> bool:
 
 def collapse_whitespace(text: str) -> str:
     """Squeeze every run of whitespace to one space and strip the ends."""
+    _require_str(text, "collapse_whitespace")
     return _WHITESPACE_RE.sub(" ", text).strip()
 
 

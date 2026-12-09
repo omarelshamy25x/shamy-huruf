@@ -61,6 +61,9 @@ away.
 
 `collapse_whitespace(text)` and `has_arabic(text)` are the small helpers you end up needing.
 
+`fold`, `remove_diacritics`, `collapse_whitespace` and `search_key` require `str` input.
+Other types, including `bytes`, raise `TypeError` naming the function and the received type.
+
 ## What it does not do
 
 - **Folding is lossy and that is the point.** `مدرسة` and `مدرسه` fold together, and so do
