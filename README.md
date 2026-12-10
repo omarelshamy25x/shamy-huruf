@@ -88,6 +88,21 @@ echo "أحمد" | shamy-huruf
 Use `--keep-hamza` and `--keep-ta-marbuta` for plain folding. The CLI rejects
 either flag with `--key`, `--same`, `--dedupe`, or `--duplicates`.
 
+## How it compares
+
+`benchmarks/compare.py` measures `fold()` against the closest single call in
+[pyarabic](https://github.com/linuxscout/pyarabic), `normalize_hamza(strip_tashkeel(text))`:
+
+| task | shamy-huruf | pyarabic | ratio |
+| --- | ---: | ---: | ---: |
+| fold a spelling | 103,000/s | 310,000/s | 0.33x |
+
+Measured on a shared container on 2026-12-10; rerun the script for your own. The comparison is not
+like for like: `fold()` also folds the Persian and Urdu letters, the ligatures, the marks and the
+digits, and builds the same key `search_key()` uses. If hamza folding is all you need, pyarabic's
+`normalize_hamza` is faster and older. If you need one key to store, index and dedupe on, that is
+what this does in one call, with no dependencies.
+
 ## Contributing
 
 Good first issues are labelled in the tracker. Tests are plain pytest, no network:

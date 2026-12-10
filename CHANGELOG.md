@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - 2026-12-10
+
+- The package ships `py.typed`, so a type checker reads the annotations instead of ignoring them,
+  and CI runs `mypy` on the package (one missing annotation fixed on the way).
+- `benchmarks/compare.py` measures `fold()` against the closest pyarabic call, and the README
+  section "How it compares" reports what it printed.
+- The PyPI page now carries the full trove classifiers (development status, Python 3.8 to 3.13,
+  `Typing :: Typed`, Arabic, text processing, console), a PEP 639 `MIT` license expression, and
+  Documentation, Changelog and Issues links.
 
 - The CLI rejects `--keep-hamza` and `--keep-ta-marbuta` with `--key`, `--same`,
   `--dedupe`, or `--duplicates` (#17).

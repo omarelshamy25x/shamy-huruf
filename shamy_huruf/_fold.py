@@ -237,7 +237,7 @@ def duplicates(items, key=None) -> list:
     """
     _require_iterable(items, "duplicates")
     key = key or search_key
-    first = {}
+    first: dict = {}
     found = []
     for item in items:
         marker = key(item)
