@@ -347,3 +347,28 @@ def test_the_cli_rejects_keep_flags_in_modes_that_ignore_them(keep_flag, mode, w
 def test_the_cli_strips_marks_only():
     out = _run([sys.executable, "-m", "shamy_huruf", "--strip", "مُحَمَّد"], capture_output=True, check=True)
     assert out.stdout.strip() == "محمد"
+
+
+def test_the_cli_folds_text_piped_in():
+    out = _run([sys.executable, "-m", "shamy_huruf"], input="مُحَمَّد\n", capture_output=True, check=True)
+    assert out.stdout.strip() == "محمد"
+
+
+def test_the_cli_refuses_empty_standard_input_for_dedupe():
+    out = _run([sys.executable, "-m", "shamy_huruf", "--dedupe"], input="\n   \n", capture_output=True)
+    assert out.returncode == 2
+    assert "nothing on standard input" in out.stderr
+    assert out.stdout == ""
+
+
+def test_the_cli_asks_for_two_words_with_same():
+    out = _run([sys.executable, "-m", "shamy_huruf", "--same", "أحمد"], capture_output=True)
+    assert out.returncode == 2
+    assert "--same takes exactly two arguments" in out.stderr
+
+
+def test_the_cli_refuses_text_that_is_only_spaces():
+    out = _run([sys.executable, "-m", "shamy_huruf", "   "], capture_output=True)
+    assert out.returncode == 2
+    assert "nothing to work on" in out.stderr
+    assert out.stdout == ""

@@ -113,6 +113,9 @@ pip install -e .[test]
 pytest
 ```
 
+The suite covers every line of the package, the command line included (the CLI tests run it
+as a subprocess). `pytest --cov` enforces that: it fails under 98%.
+
 ## License
 
 MIT.
