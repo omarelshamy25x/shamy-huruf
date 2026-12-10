@@ -18,6 +18,8 @@ from shamy_huruf import (
     search_key,
 )
 
+from shamy_huruf._fold import ALEF_FORMS, LIGATURES
+
 ENV = dict(os.environ, PYTHONIOENCODING="utf-8")
 
 
@@ -49,6 +51,18 @@ def _run(*args, **kwargs):
 )
 def test_a_spelling_folds_to_the_shape_a_reader_hears(written, folded):
     assert fold(written) == folded
+
+
+@pytest.mark.parametrize(
+    "forms, expected, minimum_forms",
+    [(ALEF_FORMS, "ا", 6), (LIGATURES, "لا", 4)],
+    ids=["alef", "lam-alef"],
+)
+def test_fold_covers_all_table_entries(forms, expected, minimum_forms):
+    # Iterating the table alone would silently drop a case if an entry disappeared.
+    assert len(set(forms)) >= minimum_forms
+    for form in forms:
+        assert fold(form) == expected, "U+%04X" % ord(form)
 
 
 def test_two_spellings_of_one_word_fold_together():

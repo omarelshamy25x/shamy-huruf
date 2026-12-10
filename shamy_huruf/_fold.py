@@ -14,7 +14,8 @@ from __future__ import annotations
 import re
 import unicodedata
 
-#: Alef in its four written forms, all folded to the bare alef.
+#: Six forms fold to bare alef: madda, hamza above and below, wasla,
+#: and wavy hamza above and below.
 ALEF_FORMS = "\u0622\u0623\u0625\u0671\u0672\u0673"
 
 #: The letters that fold to a yeh: alef maqsura, and the two hamza seats on a yeh.
