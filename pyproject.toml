@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=77"]
+requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,14 +7,14 @@ name = "shamy-huruf"
 version = "0.1.1"
 description = "Fold Arabic spellings into one shape and build search keys: hamza forms, alef maqsura, ta marbuta, ligatures, diacritics and tatweel. Pure Python."
 readme = "README.md"
-license = "MIT"
-license-files = ["LICENSE"]
+license = { text = "MIT" }
 authors = [{ name = "Omar Elshamy" }]
 requires-python = ">=3.8"
 keywords = ["arabic", "search", "normalization", "folding", "dedupe", "diacritics", "text", "i18n"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
     "Natural Language :: Arabic",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
