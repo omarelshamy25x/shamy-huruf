@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shamy-huruf"
-version = "0.1.1"
+version = "0.1.2"
 description = "Fold Arabic spellings into one shape and build search keys: hamza forms, alef maqsura, ta marbuta, ligatures, diacritics and tatweel. Pure Python."
 readme = "README.md"
 license = { text = "MIT" }
