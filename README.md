@@ -49,10 +49,14 @@ ligatures spelled out, the diacritics and the tatweel removed, and the Arabic an
 digits written as ASCII. Two flags keep a distinction you may need: `ta_marbuta_to_ha=False`
 and `hamza_to_alef=False`.
 
+`fold` also drops common zero-width and bidirectional controls anywhere in the text.
+Keep the original for display if you rely on those controls.
+
 `remove_diacritics(text)` does only the marks and the tatweel, leaving the letters as written.
 
-`search_key(text)` folds, lowercases, turns everything that is not a letter or a digit into a
-space and squeezes the spaces. That is the string to index or compare.
+`search_key(text)` folds the letters, lowercases, turns everything that is not a letter or a
+digit into a space and squeezes the spaces. An invisible control between words still becomes
+a space. Use this key to index or compare.
 `search_key(text, keep_spaces=False)` gives one run of characters, for comparing a single word.
 
 `same(a, b)` compares two keys. `dedupe(items)` drops later items whose key repeats an earlier
@@ -100,9 +104,9 @@ either flag with `--key`, `--same`, `--dedupe`, or `--duplicates`.
 
 Measured on a shared container on 2026-12-10; rerun the script for your own. The comparison is not
 like for like: `fold()` also folds the Persian and Urdu letters, the ligatures, the marks and the
-digits, and builds the same key `search_key()` uses. If hamza folding is all you need, pyarabic's
-`normalize_hamza` is faster and older. If you need one key to store, index and dedupe on, that is
-what this does in one call, with no dependencies.
+digits. If hamza folding is all you need, pyarabic's `normalize_hamza` is faster and older.
+If you need one key to store, index and dedupe on, `search_key()` does that in one call,
+with no dependencies.
 
 ## Contributing
 

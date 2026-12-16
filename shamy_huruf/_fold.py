@@ -56,6 +56,7 @@ DIACRITICS = (
 )
 
 _DIACRITICS_RE = re.compile("[%s]" % re.escape(DIACRITICS))
+_INVISIBLE_CONTROLS_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]")
 _WHITESPACE_RE = re.compile(r"\s+")
 
 #: The letter ranges the folder knows, in order: the base Arabic block (hamza through
@@ -148,8 +149,19 @@ def fold(
     word in Egyptian Arabic), the ligatures are spelled out and the diacritics go. Set
     ``ta_marbuta_to_ha=False`` to keep the ta marbuta distinct, which matters when the word is
     being read rather than searched, and ``hamza_to_alef=False`` to keep the hamza forms.
+
+    Common zero-width and bidirectional controls (U+200B to U+200F, U+202A to U+202E,
+    U+2066 to U+2069 and U+FEFF) are removed even inside words. Keep the original for
+    display, since a bidi isolate may be deliberate in mixed-direction text.
     """
     _require_str(text, "fold")
+    text = _INVISIBLE_CONTROLS_RE.sub("", text)
+    return _fold_letters(text, ta_marbuta_to_ha, hamza_to_alef, digits_to_ascii)
+
+
+def _fold_letters(
+    text: str, ta_marbuta_to_ha: bool, hamza_to_alef: bool, digits_to_ascii: bool
+) -> str:
     out = unicodedata.normalize("NFC", text)
     out = "".join(
         unicodedata.normalize("NFKC", char)
@@ -182,14 +194,17 @@ def fold(
 def search_key(text: str, keep_spaces: bool = True) -> str:
     """Build the key two spellings of the same word share.
 
-    The text is folded, lowercased, and everything that is not a letter or a digit becomes a
-    space, so punctuation and stray marks cannot split a match. With ``keep_spaces`` the words
+    The letters are folded and lowercased. Everything else except digits becomes a space,
+    including punctuation and invisible controls. With ``keep_spaces`` the words
     stay apart; without it the key is one run of characters, which is what you want for
     comparing a single word.
     """
     if not isinstance(text, str):
         raise TypeError("search_key() expects a str, got %s" % type(text).__name__)
-    folded = fold(text).casefold()
+    # Keep controls here so they still separate words like punctuation.
+    folded = _fold_letters(
+        text, ta_marbuta_to_ha=True, hamza_to_alef=True, digits_to_ascii=True
+    ).casefold()
     chars = [char if char.isalnum() else " " for char in folded]
     joined = "".join(chars)
     if not keep_spaces:

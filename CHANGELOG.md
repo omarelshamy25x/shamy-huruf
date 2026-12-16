@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `fold` drops zero-width and bidirectional controls even inside a word. `search_key` still
+  treats them as separators (#22).
+
 ## 0.1.2 - 2026-12-11
 
 - Building from the sdist no longer asks for setuptools 77, which does not run on Python 3.8.

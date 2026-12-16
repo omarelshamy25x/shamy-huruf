@@ -69,6 +69,30 @@ def test_two_spellings_of_one_word_fold_together():
     assert fold("أحمد") == fold("احمد")
 
 
+@pytest.mark.parametrize(
+    "control",
+    list(
+        "\u200b\u200c\u200d\u200e\u200f"
+        "\u202a\u202b\u202c\u202d\u202e"
+        "\u2066\u2067\u2068\u2069\ufeff"
+    ),
+)
+def test_fold_drops_invisible_controls_anywhere_in_a_word(control):
+    assert fold(control + "أح" + control + "مد" + control) == fold("أحمد") == "احمد"
+    assert remove_diacritics(control) == control
+
+
+def test_fold_removes_controls_before_composing_hamza():
+    assert fold("ا\u200b\u0654", hamza_to_alef=False) == "أ"
+
+
+def test_search_keys_still_treat_invisible_controls_as_separators():
+    assert same("أحمد", "أحمد\u200b") is True
+    assert dedupe(["أحمد", "أحمد\u200b"]) == ["أحمد"]
+    assert search_key("أحمد\u200bعلي") == "احمد علي"
+    assert search_key("أحمد\u200bعلي", keep_spaces=False) == "احمدعلي"
+
+
 def test_the_marks_can_be_stripped_without_folding_the_letters():
     assert remove_diacritics("مُحَمَّد") == "محمد"
     assert remove_diacritics("كتابـ") == "كتاب"
