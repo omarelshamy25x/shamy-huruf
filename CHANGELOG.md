@@ -4,8 +4,6 @@
 
 ### Added
 
-### Added
-
 - The command line takes `--keep-digits`, which exposes the `fold(digits_to_ascii=False)` the
   library already had: `shamy-huruf --keep-digits "١٢٣"` prints `١٢٣`, where the default prints
   `123`. It is rejected with `--key`, `--same`, `--dedupe` and `--duplicates` like the other keep
