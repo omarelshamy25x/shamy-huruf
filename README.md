@@ -85,13 +85,15 @@ shamy-huruf --same "أحمد" "احمد"     # exit 0 when they fold alike, 1 wh
 shamy-huruf --strip "مُحَمَّد"        # marks and tatweel only
 shamy-huruf --keep-ta-marbuta "مدرسة"
 shamy-huruf --keep-hamza "أحمد"
+shamy-huruf --keep-digits "١٢٣"      # keep the Arabic-Indic digits as written
 shamy-huruf --dedupe < names.txt    # one line per key
 shamy-huruf --duplicates < names.txt
 echo "أحمد" | shamy-huruf
 ```
 
-Use `--keep-hamza` and `--keep-ta-marbuta` for plain folding. The CLI rejects
-either flag with `--key`, `--same`, `--dedupe`, or `--duplicates`.
+Use `--keep-hamza`, `--keep-ta-marbuta` and `--keep-digits` for plain folding. The CLI rejects
+any of them with `--key`, `--same`, `--dedupe`, or `--duplicates`, because those modes build a key
+or compare keys and cannot honour the flag.
 
 ## How it compares
 

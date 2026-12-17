@@ -4,6 +4,7 @@
     shamy-huruf --key "أحمد علي"        the search key
     shamy-huruf --same "أحمد" "احمد"    exit 0 when they fold alike
     shamy-huruf --strip "مُحَمَّد"       remove the marks only
+    shamy-huruf --keep-digits "١٢٣"     keep the Arabic-Indic digits as written
     shamy-huruf --dedupe < names.txt   drop later spellings of the same name
     shamy-huruf --duplicates < names.txt
 """
@@ -29,6 +30,7 @@ def main(argv=None) -> int:
     parser.add_argument("--duplicates", action="store_true", help="read lines and print the ones that repeat")
     parser.add_argument("--keep-ta-marbuta", action="store_true", help="do not fold ta marbuta to heh")
     parser.add_argument("--keep-hamza", action="store_true", help="do not fold the hamza forms to bare alef")
+    parser.add_argument("--keep-digits", action="store_true", help="do not write the Arabic-Indic digits as ASCII")
     parser.add_argument("--version", action="version", version="shamy-huruf " + __version__)
     args = parser.parse_args(argv)
 
@@ -40,6 +42,7 @@ def main(argv=None) -> int:
         for flag, enabled in (
             ("--keep-ta-marbuta", args.keep_ta_marbuta),
             ("--keep-hamza", args.keep_hamza),
+            ("--keep-digits", args.keep_digits),
         )
         if enabled
     ]
@@ -48,7 +51,11 @@ def main(argv=None) -> int:
             if getattr(args, mode):
                 parser.error(f"{', '.join(keep_flags)} cannot be used with --{mode}")
 
-    options = {"ta_marbuta_to_ha": not args.keep_ta_marbuta, "hamza_to_alef": not args.keep_hamza}
+    options = {
+        "ta_marbuta_to_ha": not args.keep_ta_marbuta,
+        "hamza_to_alef": not args.keep_hamza,
+        "digits_to_ascii": not args.keep_digits,
+    }
 
     if args.dedupe or args.duplicates:
         lines = [line.rstrip("\n") for line in sys.stdin if line.strip()]

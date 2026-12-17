@@ -292,7 +292,7 @@ def test_the_docstring_examples_run():
 
 
 def test_the_version_is_declared():
-    assert shamy_huruf.__version__ == "0.1.2"
+    assert shamy_huruf.__version__ == "0.2.0"
 
 
 # --- command line ----------------------------------------------------------
@@ -306,6 +306,23 @@ def test_the_cli_folds_by_default():
 def test_the_cli_prints_the_key():
     out = _run([sys.executable, "-m", "shamy_huruf", "--key", "محمد, علي"], capture_output=True, check=True)
     assert out.stdout.strip() == "محمد علي"
+
+
+def test_the_cli_writes_the_arabic_digits_as_ascii_by_default():
+    out = _run([sys.executable, "-m", "shamy_huruf", "١٢٣٤"], capture_output=True, check=True)
+    assert out.stdout.strip() == "1234"
+
+
+def test_the_cli_can_keep_the_digits():
+    out = _run([sys.executable, "-m", "shamy_huruf", "--keep-digits", "١٢٣"], capture_output=True, check=True)
+    assert out.stdout.strip() == "١٢٣"
+
+
+def test_the_cli_keeps_the_digits_in_text_with_letters():
+    """The flag is for names and keys that carry numerals, not only for bare numbers."""
+    out = _run([sys.executable, "-m", "shamy_huruf", "--keep-digits", "أحمد ٢٠٢٤"],
+               capture_output=True, check=True)
+    assert out.stdout.strip() == "احمد ٢٠٢٤"
 
 
 def test_the_cli_can_keep_ta_marbuta():
@@ -347,7 +364,7 @@ def test_the_cli_rejects_dedupe_with_duplicates():
     assert "--dedupe" in out.stderr and "--duplicates" in out.stderr
 
 
-@pytest.mark.parametrize("keep_flag", ["--keep-hamza", "--keep-ta-marbuta"])
+@pytest.mark.parametrize("keep_flag", ["--keep-hamza", "--keep-ta-marbuta", "--keep-digits"])
 @pytest.mark.parametrize(
     "mode, words, stdin",
     [
