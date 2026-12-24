@@ -104,7 +104,8 @@ or compare keys and cannot honour the flag.
 | --- | ---: | ---: | ---: |
 | fold a spelling | 103,000/s | 310,000/s | 0.33x |
 
-Measured on a shared container on 2026-12-10; rerun the script for your own. The comparison is not
+Measured on a shared container on 2026-12-10; rerun the script for your own, and it prints the
+version of pyarabic it measured against, so a rerun on a newer release says what changed. The comparison is not
 like for like: `fold()` also folds the Persian and Urdu letters, the ligatures, the marks and the
 digits. If hamza folding is all you need, pyarabic's `normalize_hamza` is faster and older.
 If you need one key to store, index and dedupe on, `search_key()` does that in one call,

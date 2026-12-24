@@ -10,6 +10,7 @@ not as a like-for-like race. Each number is strings per second, best of five run
 
 import sys
 import time
+from importlib.metadata import version
 
 import pyarabic.araby as araby
 
@@ -40,6 +41,7 @@ def main():
     print("| task | shamy-huruf | pyarabic | ratio |")
     print("| --- | ---: | ---: | ---: |")
     print(f"| fold a spelling | {ours:,.0f}/s | {theirs:,.0f}/s | {ours / theirs:.2f}x |")
+    print("\nMeasured against pyarabic %s." % version("pyarabic"))
 
 
 if __name__ == "__main__":
