@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- Two runnable examples in `examples/`: folding one name written four ways into a single entry,
+  and searching Arabic titles with a query typed without the hamza or the ta marbuta. They run
+  from a clone without installing anything, and the sdist now carries them.
+
 ### Packaging
 
 - The sdist now carries the tests, the benchmark, the changelog, CONTRIBUTING and CITATION.cff,

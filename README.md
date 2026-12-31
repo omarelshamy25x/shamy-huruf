@@ -95,6 +95,15 @@ Use `--keep-hamza`, `--keep-ta-marbuta` and `--keep-digits` for plain folding. T
 any of them with `--key`, `--same`, `--dedupe`, or `--duplicates`, because those modes build a key
 or compare keys and cannot honour the flag.
 
+## Examples
+
+Runnable scripts live in [`examples/`](examples/):
+
+- `dedupe_names.py` — one name written four ways, and what `dedupe()` keeps.
+- `search_ignoring_spelling.py` — find titles with a query typed without the hamza or the ta marbuta.
+
+Run any of them with `python examples/dedupe_names.py` from the repo root.
+
 ## How it compares
 
 `benchmarks/compare.py` measures `fold()` against the closest single call in
