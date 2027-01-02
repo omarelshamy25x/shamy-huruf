@@ -122,7 +122,9 @@ with no dependencies.
 
 ## Contributing
 
-Good first issues are labelled in the tracker. Tests are plain pytest, no network:
+Good first issues are labelled in the tracker, and [CONTRIBUTING.md](CONTRIBUTING.md) has
+the details. One account can hold up to three claimed issues at a time; the rest stay open
+until those are done. Tests are plain pytest, no network:
 
 ```
 pip install -e .[test]
